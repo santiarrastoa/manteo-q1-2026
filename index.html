@@ -1,0 +1,391 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@200;300;400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+.rr{font-family:'Outfit',sans-serif;background:#0A0A0A;color:#fff;border-radius:14px;overflow:hidden;}
+
+/* ── COVER ── */
+.cover{position:relative;padding:2.8rem 2.8rem 2.4rem;min-height:360px;overflow:hidden;}
+.cover-img{position:absolute;inset:0;}
+.cover-img img{width:100%;height:100%;object-fit:cover;object-position:center 40%;filter:grayscale(100%) brightness(0.55);display:block;}
+.cover-grad{position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,0,0,0.82) 0%,rgba(0,0,0,0.5) 55%,rgba(0,0,0,0.18) 100%);}
+.cover-content{position:relative;z-index:3;}
+.bk-tr{position:absolute;top:20px;right:20px;width:46px;height:46px;border-top:1px solid rgba(255,255,255,0.22);border-right:1px solid rgba(255,255,255,0.22);border-radius:0 8px 0 0;z-index:3;}
+.bk-bl{position:absolute;bottom:20px;left:20px;width:46px;height:46px;border-bottom:1px solid rgba(255,255,255,0.22);border-left:1px solid rgba(255,255,255,0.22);border-radius:0 0 0 8px;z-index:3;}
+
+.logo-wrap{margin-bottom:2.6rem;}
+.logo-tag{font-family:'Space Grotesk',sans-serif;font-size:9px;font-weight:300;letter-spacing:0.22em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-top:5px;}
+
+.cover-period{font-size:9px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,0.36);margin-bottom:9px;}
+.cover-title{font-family:'Outfit',sans-serif;font-size:42px;font-weight:600;color:#fff;line-height:1.07;margin-bottom:7px;}
+.cover-sub{font-size:16px;font-weight:300;color:rgba(255,255,255,0.42);margin-bottom:2.2rem;}
+.cover-line{width:30px;height:1px;background:rgba(255,255,255,0.2);margin-bottom:1.4rem;}
+.cover-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.8rem;}
+.cm-l{font-size:8.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,0.28);margin-bottom:4px;}
+.cm-v{font-size:13px;font-weight:400;color:rgba(255,255,255,0.78);line-height:1.45;}
+
+/* ── SECCIONES ── */
+.sec{padding:2rem 2.8rem 1.6rem;border-bottom:.5px solid rgba(255,255,255,0.055);}
+.sec:last-child{border-bottom:none;}
+.sec-num{font-size:8.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,0.24);margin-bottom:4px;display:flex;align-items:center;gap:10px;}
+.sec-num::after{content:'';flex:1;height:.5px;background:rgba(255,255,255,0.055);}
+.sec-title{font-size:23px;font-weight:500;color:#fff;margin-bottom:1.4rem;line-height:1.2;}
+
+/* ── KPIS ── */
+.kpi-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:1.4rem;}
+.kpi{background:rgba(255,255,255,0.04);border:.5px solid rgba(255,255,255,0.08);border-radius:10px;padding:.9rem 1rem;opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease;}
+.kpi.vis{opacity:1;transform:translateY(0);}
+.kpi-l{font-size:8.5px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,0.28);margin-bottom:6px;}
+.kpi-v{font-size:21px;font-weight:600;line-height:1;margin-bottom:3px;}
+.kpi-c{font-size:10.5px;color:rgba(255,255,255,0.34);}
+.up{color:#4ADE80;}.dn{color:#F87171;}.nt{color:rgba(255,255,255,0.6);}
+.qt{border-left:2px solid rgba(255,255,255,0.12);padding:.85rem 1.1rem;background:rgba(255,255,255,0.025);border-radius:0 8px 8px 0;font-size:12.5px;line-height:1.78;color:rgba(255,255,255,0.5);margin-bottom:.7rem;}
+.qt strong{color:rgba(255,255,255,0.88);font-weight:500;}
+
+/* ── PERF HERO ── */
+.perf-hero{position:relative;padding:2rem 2.8rem 1.6rem;border-bottom:.5px solid rgba(255,255,255,0.055);overflow:hidden;}
+.perf-img{position:absolute;inset:0;}
+.perf-img img{width:100%;height:100%;object-fit:cover;object-position:center;filter:grayscale(100%) brightness(0.48);display:block;}
+.perf-grad{position:absolute;inset:0;background:linear-gradient(to right,rgba(10,10,10,0.94) 50%,rgba(10,10,10,0.55) 100%);}
+.perf-content{position:relative;z-index:2;}
+
+.return-hero{display:flex;align-items:baseline;gap:14px;margin-bottom:1.5rem;}
+.return-num{font-family:'Space Grotesk',sans-serif;font-size:72px;font-weight:700;color:#4ADE80;line-height:1;opacity:0;transform:translateY(20px) scale(0.85);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1);}
+.return-num.vis{opacity:1;transform:translateY(0) scale(1);}
+.return-label{display:flex;flex-direction:column;gap:4px;}
+.rl1{font-size:14px;font-weight:400;color:rgba(255,255,255,0.34);letter-spacing:.03em;}
+.rl2{font-size:10px;color:rgba(255,255,255,0.2);letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:5px;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.4);}}
+.pdot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#4ADE80;animation:pulse 2s ease-in-out infinite;}
+.pbar-wrap{height:3px;background:rgba(255,255,255,0.07);border-radius:2px;margin-bottom:1.5rem;overflow:hidden;}
+.pbar-fill{height:3px;width:0;background:#4ADE80;border-radius:2px;transition:width 1.6s cubic-bezier(.22,1,.36,1) .35s;}
+
+.month-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:1.3rem;}
+.mc{border-radius:10px;padding:.9rem 1rem;text-align:center;opacity:0;transform:scale(0.9) translateY(8px);transition:opacity .5s ease,transform .5s ease;}
+.mc.vis{opacity:1;transform:scale(1) translateY(0);}
+.mc-n{font-size:9px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;}
+.mc-r{font-size:28px;font-weight:600;line-height:1;}
+.mc-s{font-size:10px;margin-top:3px;color:rgba(255,255,255,0.3);}
+
+.ptabs{display:flex;gap:6px;margin-bottom:1.1rem;}
+.pt{font-size:11px;font-weight:400;padding:5px 14px;border-radius:6px;border:.5px solid rgba(255,255,255,0.1);cursor:pointer;background:transparent;color:rgba(255,255,255,0.34);font-family:'Outfit',sans-serif;}
+.pt.active{background:rgba(255,255,255,0.09);color:#fff;border-color:rgba(255,255,255,0.24);}
+.leg{display:flex;gap:18px;margin-bottom:.9rem;font-size:11px;color:rgba(255,255,255,0.34);}
+.leg-item{display:flex;align-items:center;gap:6px;}
+.leg-sq{width:10px;height:2px;border-radius:2px;}
+.chart-w{position:relative;width:100%;height:196px;margin-bottom:1.1rem;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem;}
+.mini-table{font-size:12px;}
+.mt-head{font-size:8.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,0.24);border-bottom:.5px solid rgba(255,255,255,0.06);padding-bottom:8px;margin-bottom:4px;display:grid;grid-template-columns:1fr auto auto;gap:8px;}
+.mt-row{display:grid;grid-template-columns:1fr auto auto;gap:8px;padding:7px 0;border-bottom:.5px solid rgba(255,255,255,0.04);color:rgba(255,255,255,0.55);align-items:center;}
+.mt-row:last-child{border-bottom:none;}
+.mt-tk{font-weight:500;color:#fff;}
+
+/* ── STATS ── */
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
+.sc{background:rgba(255,255,255,0.03);border:.5px solid rgba(255,255,255,0.065);border-radius:10px;padding:.9rem 1rem;opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease;}
+.sc.vis{opacity:1;transform:translateY(0);}
+.sc-l{font-size:8.5px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,0.24);margin-bottom:6px;}
+.sc-v{font-size:19px;font-weight:600;}
+
+/* ── ALLOCATION con foto real ── */
+.alloc-sec{position:relative;padding:2rem 2.8rem 1.6rem;border-bottom:.5px solid rgba(255,255,255,0.055);overflow:hidden;}
+.alloc-img{position:absolute;right:0;top:0;width:42%;height:100%;}
+.alloc-img img{width:100%;height:100%;object-fit:cover;object-position:center;filter:grayscale(100%) brightness(0.45);display:block;}
+.alloc-fade{position:absolute;inset:0;background:linear-gradient(to right,rgba(10,10,10,1) 0%,rgba(10,10,10,0.75) 55%,transparent 100%);}
+.alloc-content{position:relative;z-index:2;}
+.alloc-wrap{display:grid;grid-template-columns:200px 1fr;gap:2.5rem;align-items:center;}
+.donut-w{position:relative;width:200px;height:200px;}
+.al-leg{display:flex;flex-direction:column;gap:11px;}
+.al-r{display:flex;align-items:center;gap:10px;font-size:12.5px;opacity:0;transform:translateX(-10px);transition:opacity .4s ease,transform .4s ease;}
+.al-r.vis{opacity:1;transform:translateX(0);}
+.al-sq{width:8px;height:8px;border-radius:2px;flex-shrink:0;}
+.al-name{flex:1;color:rgba(255,255,255,0.6);}
+.al-pct{font-weight:500;color:#fff;min-width:42px;text-align:right;}
+.al-amt{font-size:11px;color:rgba(255,255,255,0.26);min-width:82px;text-align:right;}
+
+/* ── OUTLOOK ── */
+.out-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:1.4rem;}
+.oc{border:.5px solid rgba(255,255,255,0.085);border-radius:10px;padding:1.1rem;background:rgba(255,255,255,0.02);opacity:0;transform:translateY(12px);transition:opacity .4s ease,transform .4s ease;}
+.oc.vis{opacity:1;transform:translateY(0);}
+.oc-icon{width:28px;height:28px;border-radius:7px;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;margin-bottom:9px;}
+.oc-t{font-size:12.5px;font-weight:500;color:#fff;margin-bottom:4px;}
+.oc-b{font-size:11px;color:rgba(255,255,255,0.38);line-height:1.62;}
+
+.footer{padding:1.5rem 2.8rem 0;display:flex;justify-content:space-between;align-items:flex-end;}
+.f-sig{font-size:16px;font-weight:300;color:rgba(255,255,255,0.52);font-style:italic;}
+.f-role{font-size:10.5px;color:rgba(255,255,255,0.2);margin-top:2px;}
+.f-disc{font-size:9px;color:rgba(255,255,255,0.16);text-align:right;line-height:1.9;max-width:300px;}
+</style>
+
+<div class="rr">
+
+<!-- ═══ PORTADA ═══ -->
+<div class="cover">
+  <div class="cover-img">
+    <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1400&q=80" alt="">
+  </div>
+  <div class="cover-grad"></div>
+  <div class="bk-tr"></div><div class="bk-bl"></div>
+
+  <div class="cover-content">
+    <!-- LOGO CDI CAPITAL — SVG fiel al original -->
+    <div class="logo-wrap">
+      <svg width="236" height="52" viewBox="0 0 236 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- C: bracket abierto a la derecha -->
+        <rect x="0" y="0" width="22" height="3.5" fill="white"/>
+        <rect x="0" y="0" width="3.5" height="32" fill="white"/>
+        <rect x="0" y="28.5" width="22" height="3.5" fill="white"/>
+        <!-- D: bracket abierto a la izquierda -->
+        <rect x="28" y="0" width="22" height="3.5" fill="white"/>
+        <rect x="46.5" y="0" width="3.5" height="32" fill="white"/>
+        <rect x="28" y="28.5" width="22" height="3.5" fill="white"/>
+        <!-- I: barra top + vertical central + barra bottom -->
+        <rect x="56" y="0" width="22" height="3.5" fill="white"/>
+        <rect x="65.25" y="0" width="3.5" height="32" fill="white"/>
+        <rect x="56" y="28.5" width="22" height="3.5" fill="white"/>
+        <!-- Capital -->
+        <text x="86" y="25" font-family="Space Grotesk, Helvetica Neue, sans-serif" font-weight="300" font-size="26" fill="white" letter-spacing="0.3">Capital</text>
+        <!-- tagline -->
+        <text x="1" y="47" font-family="Space Grotesk, Helvetica Neue, sans-serif" font-weight="300" font-size="8.5" fill="rgba(255,255,255,0.4)" letter-spacing="3.2">GESTIÓN DE ALTO PATRIMONIO</text>
+      </svg>
+    </div>
+
+    <div class="cover-period">Informe trimestral · Q1 2026</div>
+    <div class="cover-title">Guerra, volatilidad<br>y cabeza fría</div>
+    <div class="cover-sub">Enero — Marzo 2026</div>
+    <div class="cover-line"></div>
+    <div class="cover-meta">
+      <div><div class="cm-l">Cliente</div><div class="cm-v">Gustavo R. Manteo<br><span style="font-size:11px;color:rgba(255,255,255,0.3);">& Perla M. Villanueva</span></div></div>
+      <div><div class="cm-l">Cuenta</div><div class="cm-v">Interactive Brokers<br><span style="font-size:11px;color:rgba(255,255,255,0.3);">U19514556 · Joint</span></div></div>
+      <div><div class="cm-l">Período</div><div class="cm-v">1 ene — 31 mar 2026</div></div>
+      <div><div class="cm-l">Asesor</div><div class="cm-v">Santiago Arrastoa</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 01 · CONTEXTO ═══ -->
+<div class="sec">
+  <div class="sec-num">01 · El trimestre</div>
+  <div class="sec-title">Un mundo sacudido por la guerra</div>
+  <div class="kpi-row" id="kpi-row">
+    <div class="kpi"><div class="kpi-l">S&P 500 en marzo</div><div class="kpi-v dn">−5,2%</div><div class="kpi-c">Caída generalizada</div></div>
+    <div class="kpi"><div class="kpi-l">Petróleo WTI</div><div class="kpi-v up">USD 119</div><div class="kpi-c">Pico del mes</div></div>
+    <div class="kpi"><div class="kpi-l">Tasa USA 10y</div><div class="kpi-v nt">4,29%</div><div class="kpi-c">Presión inflacionaria</div></div>
+    <div class="kpi"><div class="kpi-l">DXY Dólar</div><div class="kpi-v up">+2,6%</div><div class="kpi-c">Risk-off global</div></div>
+    <div class="kpi"><div class="kpi-l">Merval USD</div><div class="kpi-v up">2.052</div><div class="kpi-c">Fortaleza relativa</div></div>
+  </div>
+  <div class="qt"><strong>El gran protagonista del trimestre fue la guerra.</strong> A fin de febrero, EEUU e Israel atacaron Irán, desencadenando el bloqueo del Estrecho de Ormuz — por donde transita el 20% del petróleo mundial. Shock energético, suba de tasas reales y caída generalizada de activos. Solo energía y Argentina mostraron fortaleza.</div>
+  <div class="qt"><strong>Esto no es una pandemia.</strong> A diferencia del Covid, estamos frente a un conflicto que depende de negociaciones. El 31 de marzo hubo señales positivas entre EEUU e Irán. Reaccionar emocionalmente es el movimiento más costoso.</div>
+</div>
+
+<!-- ═══ 02 · PERFORMANCE ═══ -->
+<div class="perf-hero" id="perf-hero">
+  <div class="perf-img">
+    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1400&q=80" alt="">
+  </div>
+  <div class="perf-grad"></div>
+  <div class="perf-content">
+    <div class="sec-num">02 · Performance del portafolio</div>
+    <div class="return-hero">
+      <div class="return-num" id="ret-num">+3,29%</div>
+      <div class="return-label">
+        <span class="rl1">retorno acumulado Q1 2026</span>
+        <span class="rl2"><span class="pdot"></span>enero — marzo · USD 850.599 → USD 878.557</span>
+      </div>
+    </div>
+    <div class="pbar-wrap"><div class="pbar-fill" id="pbar"></div></div>
+
+    <div class="month-grid" id="month-grid">
+      <div class="mc" style="background:rgba(74,222,128,0.09);border:.5px solid rgba(74,222,128,0.25);">
+        <div class="mc-n" style="color:rgba(74,222,128,0.6);">Enero</div>
+        <div class="mc-r up">+5,80%</div>
+        <div class="mc-s">Mejor mes del trimestre</div>
+      </div>
+      <div class="mc" style="background:rgba(74,222,128,0.04);border:.5px solid rgba(255,255,255,0.07);">
+        <div class="mc-n" style="color:rgba(255,255,255,0.3);">Febrero</div>
+        <div class="mc-r up">+1,54%</div>
+        <div class="mc-s">NAV USD 864.715</div>
+      </div>
+      <div class="mc" style="background:rgba(248,113,113,0.06);border:.5px solid rgba(248,113,113,0.18);">
+        <div class="mc-n" style="color:rgba(248,113,113,0.6);">Marzo</div>
+        <div class="mc-r dn">−4,05%</div>
+        <div class="mc-s">Impacto conflicto Irán</div>
+      </div>
+    </div>
+
+    <div class="ptabs" id="ptabs">
+      <button class="pt active" data-p="q1">Evolución Q1</button>
+      <button class="pt" data-p="vs">vs Benchmarks</button>
+    </div>
+    <div class="leg">
+      <div class="leg-item"><div class="leg-sq" style="background:#4ADE80;"></div>Portafolio CDI</div>
+      <div class="leg-item"><div class="leg-sq" style="background:rgba(255,255,255,0.25);"></div>S&P 500 (SPXTR)</div>
+    </div>
+    <div class="chart-w"><canvas id="lc"></canvas></div>
+    <div class="two-col">
+      <div class="mini-table">
+        <div class="mt-head"><span>Top performers</span><span>Valor USD</span><span>CTR</span></div>
+        <div class="mt-row"><span class="mt-tk">SLV</span><span>37.000</span><span class="up">+1,14%</span></div>
+        <div class="mt-row"><span class="mt-tk">GLD</span><span>85.628</span><span class="up">+1,06%</span></div>
+        <div class="mt-row"><span class="mt-tk">VIST</span><span>16.075</span><span class="up">+0,64%</span></div>
+      </div>
+      <div class="mini-table">
+        <div class="mt-head"><span>Bottom performers</span><span>Valor USD</span><span>CTR</span></div>
+        <div class="mt-row"><span class="mt-tk">MELI</span><span>14.697</span><span class="dn">−0,26%</span></div>
+        <div class="mt-row"><span class="mt-tk">NU</span><span>14.341</span><span class="dn">−0,25%</span></div>
+        <div class="mt-row"><span class="mt-tk">SPY</span><span>39.671</span><span class="dn">−0,20%</span></div>
+      </div>
+    </div>
+    <div class="qt" style="margin-top:1rem;"><strong>Lo más importante no es la cifra absoluta, sino la relativa.</strong> Mientras el S&P 500 cayó más de 5% en marzo, el portafolio terminó el trimestre positivo. SLV, GLD y VIST actuaron como escudo. La renta fija amortiguó la caída del equity global.</div>
+  </div>
+</div>
+
+<!-- ═══ 03 · ESTADÍSTICAS ═══ -->
+<div class="sec">
+  <div class="sec-num">03 · Estadísticas clave</div>
+  <div class="sec-title">Métricas del período</div>
+  <div class="stats-grid" id="stats-grid">
+    <div class="sc"><div class="sc-l">NAV inicial</div><div class="sc-v nt">USD 850.599</div></div>
+    <div class="sc"><div class="sc-l">NAV final</div><div class="sc-v up">USD 878.557</div></div>
+    <div class="sc"><div class="sc-l">Cambio en NAV</div><div class="sc-v up">+USD 27.957</div></div>
+    <div class="sc"><div class="sc-l">Retorno Q1</div><div class="sc-v up">+3,29%</div></div>
+    <div class="sc"><div class="sc-l">Mejor mes</div><div class="sc-v up">+5,80%</div></div>
+    <div class="sc"><div class="sc-l">Peor mes</div><div class="sc-v dn">−4,05%</div></div>
+    <div class="sc"><div class="sc-l">Max drawdown</div><div class="sc-v dn">4,05%</div></div>
+    <div class="sc"><div class="sc-l">Sharpe Ratio</div><div class="sc-v nt">0,74</div></div>
+  </div>
+</div>
+
+<!-- ═══ 04 · ALLOCATION ═══ -->
+<div class="alloc-sec">
+  <div class="alloc-img">
+    <img src="https://images.unsplash.com/photo-1521737852567-6949f3f9f2b5?w=800&q=80" alt="">
+    <div class="alloc-fade"></div>
+  </div>
+  <div class="alloc-content">
+    <div class="sec-num">04 · Composición del portafolio</div>
+    <div class="sec-title">Al cierre del Q1 2026</div>
+    <div class="alloc-wrap">
+      <div class="donut-w"><canvas id="dc"></canvas></div>
+      <div class="al-leg" id="al-leg">
+        <div class="al-r"><div class="al-sq" style="background:#4A90C4;"></div><div class="al-name">Renta Fija (Fixed Income)</div><div class="al-pct">49,3%</div><div class="al-amt">USD 432.754</div></div>
+        <div class="al-r"><div class="al-sq" style="background:#6EC6A0;"></div><div class="al-name">Renta Variable (Equities)</div><div class="al-pct">36,8%</div><div class="al-amt">USD 322.916</div></div>
+        <div class="al-r"><div class="al-sq" style="background:#E5A94A;"></div><div class="al-name">Commodities (SLV, GLD)</div><div class="al-pct">13,9%</div><div class="al-amt">USD 122.628</div></div>
+        <div class="al-r"><div class="al-sq" style="background:#444;"></div><div class="al-name">Cash</div><div class="al-pct">0,03%</div><div class="al-amt">USD 260</div></div>
+        <div style="margin-top:8px;padding-top:8px;border-top:.5px solid rgba(255,255,255,0.07);display:flex;justify-content:space-between;font-size:12px;">
+          <span style="color:rgba(255,255,255,0.3);">Total NAV</span>
+          <span style="color:#fff;font-weight:500;">USD 878.557</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 05 · OUTLOOK ═══ -->
+<div class="sec">
+  <div class="sec-num">05 · Mirada hacia adelante</div>
+  <div class="sec-title">Constructivos, con criterio</div>
+  <div class="out-grid" id="out-grid">
+    <div class="oc">
+      <div class="oc-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/><path d="M7 4.5v3.5l2 1" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+      <div class="oc-t">Posición defensiva</div>
+      <div class="oc-b">Liquidez táctica mientras el conflicto se resuelve. T-Bills al 5%+ generan retorno y opcionalidad.</div>
+    </div>
+    <div class="oc">
+      <div class="oc-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 10l4-4 2.5 2.5 4-5" stroke="rgba(74,222,128,0.7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="oc-t">Metales: seguimos</div>
+      <div class="oc-b">GLD y SLV fueron los mejores del trimestre. La tesis de largo plazo (déficit fiscal, fragmentación geopolítica) sigue intacta.</div>
+    </div>
+    <div class="oc">
+      <div class="oc-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2" y="2" width="10" height="10" rx="2" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/><path d="M5 7l2 2 3-3" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="oc-t">Equity selectivo</div>
+      <div class="oc-b">Tech al premium más bajo desde 2019. Esperamos confirmación técnica antes de incrementar posición.</div>
+    </div>
+    <div class="oc">
+      <div class="oc-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2L9.5 6H12L9 8l1 4-3-2-3 2 1-4-3-2h2.5L7 2Z" stroke="rgba(229,169,74,0.65)" stroke-width="1.1" stroke-linejoin="round" fill="none"/></svg></div>
+      <div class="oc-t">VIST: monitorear</div>
+      <div class="oc-b">Mejor del equity. Si la guerra finaliza, puede haber presión bajista en energía. Vigilamos el punto de salida.</div>
+    </div>
+    <div class="oc">
+      <div class="oc-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="5" cy="5" r="3" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/><path d="M8.5 8.5L12 12" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+      <div class="oc-t">MELI y NU: paciencia</div>
+      <div class="oc-b">Bottom performers del trimestre. Posiciones de convicción a largo plazo. El drawdown es parte del proceso.</div>
+    </div>
+    <div class="oc" style="border-color:rgba(255,255,255,0.2);">
+      <div class="oc-icon" style="background:rgba(255,255,255,0.09);"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2v10" stroke="rgba(255,255,255,0.6)" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      <div class="oc-t">Reunión de revisión</div>
+      <div class="oc-b">Segunda quincena de abril. Revisamos el portafolio con el nuevo panorama y definimos las próximas entradas.</div>
+    </div>
+  </div>
+  <div class="qt" style="font-style:italic;font-size:13.5px;border-left-color:rgba(74,222,128,0.25);">
+    "El mercado no es una línea recta. Los mejores puntos de entrada aparecen cuando hay ruido, no cuando todo está claro. Marzo empezó a mover esa relación. El plan sigue en pie."
+  </div>
+</div>
+
+<div class="footer">
+  <div>
+    <div class="f-sig">Santiago Arrastoa</div>
+    <div class="f-role">CDI Capital · Financial Advisor</div>
+  </div>
+  <div class="f-disc">Informe confidencial · Uso exclusivo del destinatario<br>No constituye asesoramiento fiscal ni legal<br>CDI Capital · Gestión de Alto Patrimonio</div>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const DATA={
+  q1:{labels:['1 ene','15 ene','1 feb','15 feb','1 mar','15 mar','31 mar'],p:[0,2.8,5.8,4.2,2.9,1.5,3.29],b:[0,1.8,2.1,-0.5,-2.8,-4.6,-5.2]},
+  vs:{labels:['Enero','Febrero','Marzo'],p:[5.80,1.54,-4.05],b:[2.1,0.3,-7.2]}
+};
+let lChart;
+function buildLine(pr){
+  const d=DATA[pr];
+  if(lChart)lChart.destroy();
+  const isBar=pr==='vs';
+  lChart=new Chart(document.getElementById('lc'),{
+    type:isBar?'bar':'line',
+    data:{labels:d.labels,datasets:[
+      {label:'Portafolio CDI',data:d.p,borderColor:'#4ADE80',backgroundColor:isBar?'rgba(74,222,128,0.55)':'rgba(74,222,128,0.07)',borderWidth:isBar?0:1.8,pointRadius:3,tension:0.4,fill:!isBar,barPercentage:0.5},
+      {label:'S&P500',data:d.b,borderColor:'rgba(255,255,255,0.2)',backgroundColor:isBar?'rgba(255,255,255,0.12)':'transparent',borderWidth:isBar?0:1.2,borderDash:[4,3],pointRadius:2,tension:0.4,barPercentage:0.5}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false,callbacks:{label:c=>' '+c.dataset.label+': '+c.raw.toFixed(2)+'%'}}},
+      scales:{
+        x:{grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'rgba(255,255,255,0.28)',font:{size:10}}},
+        y:{grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'rgba(255,255,255,0.28)',font:{size:10},callback:v=>v.toFixed(1)+'%'}}
+      }
+    }
+  });
+}
+buildLine('q1');
+document.getElementById('ptabs').addEventListener('click',function(e){
+  const p=e.target.dataset.p;if(!p)return;
+  document.querySelectorAll('.pt').forEach(t=>t.classList.remove('active'));
+  e.target.classList.add('active');buildLine(p);
+});
+new Chart(document.getElementById('dc'),{
+  type:'doughnut',
+  data:{datasets:[{data:[49.26,36.76,13.96,0.03],backgroundColor:['#4A90C4','#6EC6A0','#E5A94A','#444'],borderWidth:0,hoverOffset:7}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'72%',plugins:{legend:{display:false}}}
+});
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{
+    if(!en.isIntersecting)return;
+    const t=en.target;
+    if(t.id==='kpi-row'){t.querySelectorAll('.kpi').forEach((k,i)=>{setTimeout(()=>k.classList.add('vis'),i*85);});}
+    if(t.id==='perf-hero'){
+      setTimeout(()=>document.getElementById('ret-num').classList.add('vis'),200);
+      setTimeout(()=>document.getElementById('pbar').style.width='32.9%',380);
+      setTimeout(()=>document.querySelectorAll('.mc').forEach((c,i)=>{setTimeout(()=>c.classList.add('vis'),i*110);}),520);
+    }
+    if(t.id==='stats-grid'){t.querySelectorAll('.sc').forEach((c,i)=>{setTimeout(()=>c.classList.add('vis'),i*65);});}
+    if(t.id==='al-leg'){t.querySelectorAll('.al-r').forEach((r,i)=>{setTimeout(()=>r.classList.add('vis'),i*95);});}
+    if(t.id==='out-grid'){t.querySelectorAll('.oc').forEach((c,i)=>{setTimeout(()=>c.classList.add('vis'),i*75);});}
+    obs.unobserve(t);
+  });
+},{threshold:0.12});
+['kpi-row','perf-hero','stats-grid','al-leg','out-grid'].forEach(id=>{
+  const el=document.getElementById(id);if(el)obs.observe(el);
+});
+</script>
